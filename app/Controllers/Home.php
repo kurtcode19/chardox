@@ -1,11 +1,13 @@
-<?php
+<?php namespace App\Controllers;
 
-namespace App\Controllers;
+use App\Models\MenuModel;
 
 class Home extends BaseController
 {
     public function index(): string
     {
-        return view('welcome_message');
+        $menuModel = new MenuModel();
+        $data['menu_items'] = $menuModel->getAvailable();
+        return view('customer_menu', $data);
     }
 }
