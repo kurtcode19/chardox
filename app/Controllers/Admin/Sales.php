@@ -17,11 +17,20 @@ class Sales extends BaseController
     public function data()
     {
         $db = \Config\Database::connect();
+        $start_date = $this->request->getGet('start_date');
+        $end_date = $this->request->getGet('end_date');
+
+        $where_clause = "WHERE status = 'completed'";
+        if ($start_date && $end_date) {
+            $where_clause .= " AND DATE(created_at) BETWEEN '$start_date' AND '$end_date'";
+        } else {
+            $where_clause .= " AND created_at >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)";
+        }
+
         $query = $db->query(
             "SELECT DATE(created_at) as date, SUM(total_amount) as total
              FROM orders
-             WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
-               AND status = 'completed'
+             $where_clause
              GROUP BY DATE(created_at)
              ORDER BY DATE(created_at)"
         );

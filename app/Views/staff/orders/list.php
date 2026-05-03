@@ -1,41 +1,51 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
-<h4 class="mb-4"><i class="fas fa-clipboard-list me-2"></i>Today's Orders</h4>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold text-dark"><i class="fa-solid fa-rectangle-list me-3 text-gold"></i>Today's Orders</h4>
+</div>
+
 <div class="table-responsive">
-    <table class="table table-hover bg-white rounded shadow-sm">
-        <thead class="table-light">
+    <table class="table table-sleek">
+        <thead>
             <tr>
                 <th>Order #</th>
                 <th>Time</th>
                 <th>Items</th>
                 <th>Total</th>
                 <th>Status</th>
-                <th>Action</th>
+                <th width="120">Action</th>
             </tr>
         </thead>
         <tbody id="order-table-body">
             <?php foreach($orders as $order): ?>
             <tr id="order-row-<?= $order['id'] ?>">
-                <td class="fw-bold"><?= esc($order['order_number']) ?></td>
-                <td><?= date('h:i A', strtotime($order['created_at'])) ?></td>
-                <td>
+                <td class="fw-bold text-dark">#<?= esc($order['order_number']) ?></td>
+                <td class="text-muted"><?= date('h:i A', strtotime($order['created_at'])) ?></td>
+                <td class="small text-muted" style="max-width: 300px;">
                     <?php 
                     $items = (new \App\Models\OrderItemModel())->where('order_id', $order['id'])->findAll();
                     $names = array_column($items, 'item_name');
                     echo esc(implode(', ', $names));
                     ?>
                 </td>
-                <td>₱<?= number_format($order['total_amount'], 2) ?></td>
+                <td class="fw-bold text-dark">₱<?= number_format($order['total_amount'], 2) ?></td>
                 <td>
-                    <span class="order-status <?= esc($order['status']) ?> text-capitalize">
+                    <?php
+                    $status_class = 'badge-soft-info';
+                    if($order['status'] == 'completed') $status_class = 'badge-soft-success';
+                    if($order['status'] == 'pending') $status_class = 'badge-soft-warning';
+                    if($order['status'] == 'preparing') $status_class = 'badge-soft-info';
+                    if($order['status'] == 'ready') $status_class = 'badge-soft-primary';
+                    ?>
+                    <span class="badge-sleek <?= $status_class ?> text-capitalize order-status">
                         <?= esc($order['status']) ?>
                     </span>
                 </td>
                 <td>
-                    <button class="btn btn-sm btn-outline-info update-status-btn" 
+                    <button class="btn btn-sm btn-light rounded-pill px-3 shadow-sm update-status-btn" 
                             data-id="<?= $order['id'] ?>" 
                             data-status="<?= esc($order['status']) ?>">
-                        <i class="fas fa-edit"></i> Update
+                        <i class="fa-solid fa-pen-to-square text-primary me-1"></i> Update
                     </button>
                 </td>
             </tr>

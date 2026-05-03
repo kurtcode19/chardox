@@ -1,8 +1,8 @@
 /* Global Fonts & Basics */
 body {
     font-family: 'Inter', sans-serif;
-    background: #f8f9fa;
-    color: #333;
+    background: #FFFFFF;
+    color: #000000;
 }
 
 /* --- KIOSK STYLES (Modern Kiosk Grid) --- */
@@ -66,43 +66,215 @@ body {
     background: #000000 !important;
     min-width: 260px;
     min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
 }
 .admin-sidebar .list-group-item {
     background: transparent !important;
-    color: rgba(255,255,255,0.7) !important;
+    color: rgba(255,255,255,0.6) !important;
     border: none !important;
-    padding: 15px 25px;
-    font-weight: 600;
+    padding: 12px 20px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+.admin-sidebar .list-group-item i {
+    font-size: 1.1rem;
+    width: 25px;
+    text-align: center;
+}
+.admin-sidebar .list-group-item:hover {
+    color: #FFFFFF !important;
+    background: rgba(255,255,255,0.05) !important;
 }
 .admin-sidebar .list-group-item.active {
-    color: #FFD700 !important;
-    background: rgba(255,215,0,0.1) !important;
+    color: #000000 !important;
+    background: #FFD700 !important;
+    font-weight: 600;
+}
+.admin-sidebar .list-group-item.active i {
+    color: #000000 !important;
 }
 .admin-content-wrapper {
-    background: #f4f6f9;
+    background: #FFFFFF;
     width: 100%;
+    color: #000000;
 }
 .admin-top-nav {
     background: #FFFFFF !important;
-    border-bottom: 1px solid #e0e0e0 !important;
+    border-bottom: 1px solid #f0f0f0 !important;
 }
 .admin-card-light {
     background: #FFFFFF !important;
-    border: none !important;
+    border: 1px solid #f0f0f0 !important;
     border-radius: 20px !important;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
     padding: 25px;
+    height: 100%;
+}
+.stat-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    background: #FFF9F0 !important; /* Soft orange panel for metrics */
+    border: 1px solid #FFE8CC !important;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 165, 0, 0.1);
+}
+.stat-label {
+    color: #666666;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 .stat-icon-circle {
     width: 50px;
     height: 50px;
-    border-radius: 50%;
+    border-radius: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
+}
+
+/* --- SLEEK TABLE STYLES --- */
+.table-responsive {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.table-sleek {
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    background: transparent;
+    margin-top: -8px;
+}
+
+.table-sleek thead th {
+    background: transparent;
+    border: none;
+    color: #666666;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    padding: 15px 25px;
+}
+
+.table-sleek tbody tr {
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    transition: all 0.2s ease;
+    border-radius: 12px;
+    border: 1px solid #f8f9fa;
+}
+
+.table-sleek tbody tr:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.table-sleek tbody td {
+    padding: 18px 25px;
+    border: none;
+    vertical-align: middle;
+    color: #000000;
+    font-weight: 500;
+}
+
+.table-sleek tbody td:first-child {
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+
+.table-sleek tbody td:last-child {
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* Badge Styles */
+.badge-sleek {
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+.badge-soft-success { background: #E6F4EA; color: #1E8E3E; } /* Fresh green for status */
+.badge-soft-warning { background: #FFF4E5; color: #D97706; }
+.badge-soft-danger { background: #FEE2E2; color: #DC2626; }
+.badge-soft-info { background: #E0F2FE; color: #0284C7; }
+.badge-soft-primary { background: #FFF9F0; color: #F59E0B; }
+
+/* --- MODAL SLEEK --- */
+.modal-content {
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+    background: #FFFFFF;
+}
+
+.modal-header {
+    border-bottom: 1px solid #f1f4f8;
+    padding: 25px 30px;
+}
+
+.modal-header h5 {
+    font-weight: 700;
+    color: #000000;
+    font-family: 'Poppins', sans-serif;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.modal-footer {
+    border-top: 1px solid #f1f4f8;
+    padding: 20px 30px;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #333333;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+}
+
+.form-control, .form-select {
+    border-radius: 12px;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    background: #ffffff;
+    color: #000000;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #F59E0B;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+    color: #000;
+}
+
+/* Buttons & Accents */
+.btn-dark {
+    background: #000000 !important;
+    border-color: #000000 !important;
+    color: #ffffff !important;
+}
+.btn-light {
+    background: #FFF9F0 !important;
+    border-color: #FFE8CC !important;
+    color: #D97706 !important;
+}
+.btn-light:hover {
+    background: #FFE8CC !important;
 }
 
 /* --- Utils --- */
-.text-gold { color: #FFD700 !important; }
-.bg-gold { background-color: #FFD700 !important; }
+.text-gold { color: #F59E0B !important; }
+.bg-gold { background-color: #F59E0B !important; }
