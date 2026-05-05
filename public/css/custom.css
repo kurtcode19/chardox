@@ -65,8 +65,11 @@ body {
 .admin-sidebar {
     background: #000000 !important;
     min-width: 260px;
-    min-height: 100vh;
+    height: 100vh;
+    position: sticky;
+    top: 0;
     font-family: 'Poppins', sans-serif;
+    overflow-y: auto;
 }
 .admin-sidebar .list-group-item {
     background: transparent !important;
@@ -102,6 +105,9 @@ body {
 .admin-top-nav {
     background: #FFFFFF !important;
     border-bottom: 1px solid #f0f0f0 !important;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 .admin-card-light {
     background: #FFFFFF !important;

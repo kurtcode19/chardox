@@ -43,7 +43,7 @@
 
     <!-- Right: Cart -->
     <div class="col-md-4">
-        <div class="admin-card-light shadow-sm sticky-top" style="top:20px;">
+        <div class="admin-card-light shadow-sm sticky-top" style="top:90px; height: auto !important;">
             <div class="d-flex align-items-center mb-4">
                 <div class="stat-icon-circle bg-dark text-white me-3" style="width: 40px; height: 40px; border-radius: 12px;">
                     <i class="fa-solid fa-cart-shopping" style="font-size: 1rem;"></i>
