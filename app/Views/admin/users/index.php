@@ -1,19 +1,23 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h4 class="fw-bold text-dark"><i class="fa-solid fa-users-gear me-3 text-gold"></i>Staff Management</h4>
-    <button class="btn btn-dark rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#addUserModal">
+    <div>
+        <h2 class="font-display fw-bold text-dark mb-0" style="font-size: 1.9rem;">Staff Accounts</h2>
+        <p class="text-muted small mb-0">Manage crew and administrator access to the portal.</p>
+    </div>
+    <button class="btn btn-brand rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#addUserModal">
         <i class="fa-solid fa-user-plus me-2"></i> Add Staff
     </button>
 </div>
 
-<?php if(session('success')): ?>
-    <div class="alert alert-success border-0 shadow-sm rounded-4"><?= session('success') ?></div>
+<?php if (session('success')): ?>
+    <div class="alert alert-success border-0 shadow-sm rounded-4"><?= esc(session('success')) ?></div>
 <?php endif; ?>
-<?php if(session('error')): ?>
-    <div class="alert alert-danger border-0 shadow-sm rounded-4"><?= session('error') ?></div>
+<?php if (session('error')): ?>
+    <div class="alert alert-danger border-0 shadow-sm rounded-4"><?= esc(session('error')) ?></div>
 <?php endif; ?>
 
+<div class="table-card">
 <div class="table-responsive">
     <table class="table table-sleek">
         <thead>
@@ -36,21 +40,21 @@
                 </td>
                 <td>
                     <div class="d-flex gap-2">
-                        <button class="btn btn-sm btn-light rounded-circle edit-staff-btn shadow-sm" 
-                                style="width: 35px; height: 35px;"
+                        <button class="action-icon-btn edit-staff-btn"
+                                title="Edit staff"
                                 data-id="<?= $user['id'] ?>" 
                                 data-name="<?= esc($user['name']) ?>"
                                 data-username="<?= esc($user['username']) ?>"
                                 data-role="<?= $user['role'] ?>">
-                            <i class="fa-solid fa-user-pen text-warning"></i>
+                            <i class="fa-solid fa-pen"></i>
                         </button>
                         <?php if($user['id'] != session('user_id')): ?>
-                        <a href="<?= site_url('admin/users/delete/'.$user['id']) ?>" 
-                           class="btn btn-sm btn-light rounded-circle shadow-sm d-flex align-items-center justify-content-center" 
-                           style="width: 35px; height: 35px;"
-                           onclick="return confirm('Delete this staff member?')">
-                            <i class="fa-solid fa-trash text-danger"></i>
-                        </a>
+                        <form method="post" action="<?= site_url('admin/users/delete/' . $user['id']) ?>" class="d-inline m-0" onsubmit="return confirm('Delete this staff member?')">
+                            <?= csrf_field() ?>
+                            <button type="submit" class="action-icon-btn danger" title="Delete staff">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </form>
                         <?php endif; ?>
                     </div>
                 </td>
@@ -58,6 +62,7 @@
             <?php endforeach; ?>
         </tbody>
     </table>
+</div>
 </div>
 
 <!-- Add Modal -->

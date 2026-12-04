@@ -1,32 +1,40 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h4 class="fw-bold text-dark"><i class="fa-solid fa-chart-pie me-3 text-gold"></i>Sales Analysis</h4>
+    <div>
+        <h2 class="font-display fw-bold text-dark mb-0" style="font-size: 1.9rem;">Sales Reports</h2>
+        <p class="text-muted small mb-0">Review completed order revenue and export CSV or PDF reports.</p>
+    </div>
     <div class="d-flex gap-2">
-        <button onclick="exportSalesCSV()" class="btn btn-dark rounded-pill px-4 shadow-sm">
-            <i class="fa-solid fa-file-csv me-2 text-gold"></i> CSV
+        <button onclick="exportSalesCSV()" class="btn btn-light rounded-pill px-4">
+            <i class="fa-solid fa-file-csv me-2 text-success"></i> Export CSV
         </button>
-        <button onclick="exportSalesPDF()" class="btn btn-dark rounded-pill px-4 shadow-sm">
-            <i class="fa-solid fa-file-pdf me-2 text-danger"></i> PDF
+        <button onclick="exportSalesPDF()" class="btn btn-brand rounded-pill px-4">
+            <i class="fa-solid fa-file-pdf me-2"></i> Export PDF
         </button>
     </div>
 </div>
 
 <div class="row mb-4">
     <div class="col-md-12">
-        <div class="admin-card-light shadow-sm">
-            <div class="row align-items-end g-3">
-                <div class="col-md-4">
-                    <label class="form-label">Start Date</label>
-                    <input type="date" id="startDate" class="form-control" value="<?= date('Y-m-d', strtotime('-7 days')) ?>">
+        <div class="bento-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+                <div class="segmented-track" id="sales-presets">
+                    <button type="button" class="segmented-btn active" onclick="applyPreset(7, this)">7D</button>
+                    <button type="button" class="segmented-btn" onclick="applyPreset(14, this)">14D</button>
+                    <button type="button" class="segmented-btn" onclick="applyPreset(30, this)">30D</button>
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label">End Date</label>
-                    <input type="date" id="endDate" class="form-control" value="<?= date('Y-m-d') ?>">
-                </div>
-                <div class="col-md-4">
-                    <button onclick="updateSalesData()" class="btn btn-dark w-100 rounded-pill py-2 fw-bold">
-                        <i class="fa-solid fa-filter me-2 text-gold"></i> Filter Reports
+                <div class="d-flex flex-wrap align-items-end gap-2">
+                    <div>
+                        <label class="form-label mb-1">Start Date</label>
+                        <input type="date" id="startDate" class="form-control form-control-sm" value="<?= date('Y-m-d', strtotime('-7 days')) ?>">
+                    </div>
+                    <div>
+                        <label class="form-label mb-1">End Date</label>
+                        <input type="date" id="endDate" class="form-control form-control-sm" value="<?= date('Y-m-d') ?>">
+                    </div>
+                    <button onclick="updateSalesData()" class="btn btn-brand btn-sm rounded-3 px-3 py-2 fw-semibold">
+                        <i class="fa-solid fa-filter me-1"></i> Apply
                     </button>
                 </div>
             </div>
@@ -36,12 +44,12 @@
 
 <div class="row">
     <div class="col-md-12">
-        <div class="admin-card-light shadow-sm">
+        <div class="bento-card">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h6 class="fw-bold text-dark mb-0 text-uppercase" style="letter-spacing: 1px; font-size: 0.75rem;">Sales Performance Chart</h6>
+                <h5 class="font-display fw-bold text-dark mb-0" style="font-size: 1.4rem;">Revenue Trend</h5>
                 <div class="badge-sleek badge-soft-success" id="reportRange">Last 7 Days</div>
             </div>
-            <div style="height: 400px;">
+            <div style="height: 380px;">
                 <canvas id="salesChart"></canvas>
             </div>
         </div>
@@ -50,19 +58,45 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.6.0/jspdf.plugin.autotable.min.js"></script>
 <script>
 let salesChart = null;
+
+function fetchSalesData(start, end) {
+    const params = new URLSearchParams({ start_date: start, end_date: end });
+    return fetch(`<?= site_url('admin/sales/data') ?>?${params.toString()}`)
+        .then(res => res.json().then(data => {
+            if (!res.ok) {
+                throw new Error(data.message || 'Failed to load sales data.');
+            }
+            return data;
+        }));
+}
+
+function applyPreset(days, btn) {
+    document.querySelectorAll('#sales-presets .segmented-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const end = new Date();
+    const start = new Date();
+    start.setDate(end.getDate() - days);
+    document.getElementById('startDate').value = start.toISOString().slice(0, 10);
+    document.getElementById('endDate').value = end.toISOString().slice(0, 10);
+    updateSalesData();
+}
 
 function updateSalesData() {
     const start = document.getElementById('startDate').value;
     const end = document.getElementById('endDate').value;
-    
-    document.getElementById('reportRange').textContent = `${start} to ${end}`;
-    
-    fetch(`<?= site_url('admin/sales/data') ?>?start_date=${start}&end_date=${end}`)
-        .then(res => res.json())
+
+    fetchSalesData(start, end)
         .then(data => {
+            document.getElementById('reportRange').textContent = `${start} to ${end}`;
             renderChart(data);
+        })
+        .catch(err => {
+            Swal.fire('Error', err.message || 'Could not load sales data.', 'error');
         });
 }
 
@@ -75,8 +109,8 @@ function renderChart(data) {
 
     // Create Gradient
     const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-    gradient.addColorStop(0, 'rgba(245, 158, 11, 0.4)');
-    gradient.addColorStop(1, 'rgba(245, 158, 11, 0)');
+    gradient.addColorStop(0, 'rgba(214, 35, 0, 0.25)');
+    gradient.addColorStop(1, 'rgba(214, 35, 0, 0)');
 
     salesChart = new Chart(ctx, {
         type: 'line',
@@ -85,10 +119,10 @@ function renderChart(data) {
             datasets: [{
                 label: 'Sales (₱)',
                 data: data.values,
-                borderColor: '#F59E0B',
+                borderColor: '#D62300',
                 borderWidth: 3,
                 pointBackgroundColor: '#FFF',
-                pointBorderColor: '#F59E0B',
+                pointBorderColor: '#D62300',
                 pointBorderWidth: 2,
                 pointRadius: 5,
                 pointHoverRadius: 7,
@@ -143,8 +177,7 @@ updateSalesData();
 function exportSalesCSV() {
     const start = document.getElementById('startDate').value;
     const end = document.getElementById('endDate').value;
-    fetch(`<?= site_url('admin/sales/data') ?>?start_date=${start}&end_date=${end}`)
-        .then(res => res.json())
+    fetchSalesData(start, end)
         .then(data => {
             let csvContent = "data:text/csv;charset=utf-8,Date,Sales (PHP)\n";
             data.labels.forEach((label, index) => {
@@ -166,6 +199,9 @@ function exportSalesCSV() {
                 timer: 2000,
                 showConfirmButton: false
             });
+        })
+        .catch(err => {
+            Swal.fire('Error', err.message || 'Failed to export CSV.', 'error');
         });
 }
 
@@ -174,8 +210,7 @@ function exportSalesPDF() {
     const start = document.getElementById('startDate').value;
     const end = document.getElementById('endDate').value;
     
-    fetch(`<?= site_url('admin/sales/data') ?>?start_date=${start}&end_date=${end}`)
-        .then(res => res.json())
+    fetchSalesData(start, end)
         .then(data => {
             const doc = new jsPDF();
             
@@ -217,6 +252,9 @@ function exportSalesPDF() {
                 timer: 2000,
                 showConfirmButton: false
             });
+        })
+        .catch(err => {
+            Swal.fire('Error', err.message || 'Failed to export PDF.', 'error');
         });
 }
 </script>

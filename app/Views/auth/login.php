@@ -3,124 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Staff Login - Jer's Burger</title>
+    <title>Staff Sign In - Jer's Burger</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= base_url('css/custom.css') ?>">
     <style>
-        body {
-            height: 100vh;
+        .login-shell {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--jb-surface);
+        }
+        .login-brand-panel {
+            background: var(--jb-red);
+            color: #FFFFFF;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .login-form-panel {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #1e2a3a 0%, #0d1218 100%);
+            padding: 40px 24px;
+            background: var(--jb-canvas);
         }
-        .login-card {
+        .login-box {
             width: 100%;
             max-width: 400px;
-            border: none;
-            border-radius: 24px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-            overflow: hidden;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--jb-surface);
+            border: 1px solid var(--jb-border);
+            border-radius: 20px;
+            padding: 36px 32px;
         }
-        .login-header {
-            background: rgba(255, 193, 7, 0.1);
-            padding: 40px 20px;
-            text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .form-control {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: white;
-            padding: 12px 16px;
-            border-radius: 12px;
-        }
-        .form-control:focus {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: #ffc107;
-            color: white;
-            box-shadow: none;
-        }
-        .form-control::placeholder {
-            color: rgba(255, 255, 255, 0.4);
-        }
-        .btn-login {
-            background: #ffc107;
-            border: none;
-            color: #000;
-            font-weight: 700;
-            padding: 14px;
-            border-radius: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s;
-        }
-        .btn-login:hover {
-            background: #ffca2c;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
-        }
-        .back-to-site {
-            color: rgba(255, 255, 255, 0.5);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: 0.3s;
-        }
-        .back-to-site:hover {
-            color: #ffc107;
+        @media (max-width: 900px) {
+            .login-shell {
+                grid-template-columns: 1fr;
+            }
+            .login-brand-panel {
+                padding: 28px 24px;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="login-shell">
+        <div class="login-brand-panel">
+            <div class="d-flex align-items-center gap-3">
+                <img src="<?= base_url('images/jers_logo.jpg') ?>" alt="Jer's Burger" height="54" class="rounded-3 shadow-sm">
+                <div>
+                    <div class="font-display fw-bold" style="font-size: 1.85rem; line-height: 1;">JER'S BURGER</div>
+                    <div class="opacity-75 small">Store Operations Terminal</div>
+                </div>
+            </div>
 
-    <div class="login-card">
-        <div class="login-header">
-            <img src="<?= base_url('images/jers_logo.jpg') ?>" alt="Jer's Burger" height="80" class="rounded shadow-sm mb-3">
-            <p class="text-white-50 small mt-2">Enter your credentials to continue</p>
+            <div class="my-5">
+                <span class="badge rounded-pill text-bg-warning text-dark fw-bold px-3 py-2 mb-3">Staff & Kitchen Portal</span>
+                <h1 class="font-display fw-bold mb-3" style="font-size: 3.25rem; line-height: 1;">Fast counter service, live kitchen queue.</h1>
+                <p class="mb-0 opacity-75" style="max-width: 420px;">Sign in with your crew or manager account to ring up counter orders, track kitchen prep, and manage the daily menu.</p>
+            </div>
+
+            <div class="small opacity-75">
+                &copy; 2026 Jer's Burger &middot; POS & Kitchen Display System
+            </div>
         </div>
-        <div class="card-body p-4 p-md-5">
-            <?php if(session()->has('error')): ?>
-                <div class="alert alert-danger border-0 bg-danger bg-opacity-10 text-danger small mb-4">
-                    <i class="fas fa-exclamation-circle me-2"></i><?= session('error') ?>
-                </div>
-            <?php endif; ?>
 
-            <form method="post" action="<?= site_url('login') ?>">
-                <?= csrf_field() ?>
-                <div class="mb-4">
-                    <label class="form-label text-white-50 small fw-bold">USERNAME</label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-transparent border-end-0 border-white-10 text-white-50">
-                            <i class="fas fa-user"></i>
-                        </span>
-                        <input type="text" name="username" class="form-control border-start-0" placeholder="e.g. admin" required>
+        <div class="login-form-panel">
+            <div class="login-box">
+                <h2 class="font-display fw-bold mb-1" style="font-size: 2rem;">Crew Sign In</h2>
+                <p class="text-muted small mb-4">Enter your username and password to open the portal.</p>
+
+                <?php if (session()->has('error')): ?>
+                    <div class="alert alert-danger border-0 py-2 px-3 small mb-4">
+                        <i class="fa-solid fa-circle-exclamation me-2"></i><?= esc(session('error')) ?>
                     </div>
-                </div>
-                <div class="mb-4">
-                    <label class="form-label text-white-50 small fw-bold">PASSWORD</label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-transparent border-end-0 border-white-10 text-white-50">
-                            <i class="fas fa-lock"></i>
-                        </span>
-                        <input type="password" name="password" class="form-control border-start-0" placeholder="••••••••" required>
+                <?php endif; ?>
+
+                <form method="post" action="<?= site_url('login') ?>">
+                    <?= csrf_field() ?>
+                    <div class="mb-3">
+                        <label class="form-label" for="username">Username</label>
+                        <input type="text" id="username" name="username" class="form-control" placeholder="Enter username" value="<?= esc(old('username')) ?>" required autofocus>
                     </div>
-                </div>
-                <button type="submit" class="btn btn-login w-100 mb-4">
-                    SIGN IN
-                </button>
-                <div class="text-center">
-                    <a href="<?= site_url('/') ?>" class="back-to-site">
-                        <i class="fas fa-arrow-left me-2"></i>Back to Customer Menu
+                    <div class="mb-4">
+                        <label class="form-label" for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-brand w-100 py-2 rounded-3 mb-3">
+                        Sign In to Portal
+                    </button>
+                </form>
+
+                <div class="text-center pt-2 border-top">
+                    <a href="<?= site_url('/') ?>" class="text-decoration-none text-muted small fw-semibold">
+                        <i class="fa-solid fa-arrow-left me-1"></i> Return to Customer Kiosk
                     </a>
                 </div>
-            </form>
+            </div>
         </div>
     </div>
-
 </body>
 </html>

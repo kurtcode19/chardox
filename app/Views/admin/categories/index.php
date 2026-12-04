@@ -1,16 +1,23 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h4 class="fw-bold text-dark"><i class="fa-solid fa-shapes me-3 text-gold"></i>Categories</h4>
-    <button class="btn btn-dark rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
-        <i class="fa-solid fa-circle-plus me-2"></i> Add Category
+    <div>
+        <h2 class="font-display fw-bold text-dark mb-0" style="font-size: 1.9rem;">Menu Categories</h2>
+        <p class="text-muted small mb-0">Organize items on the customer kiosk and POS register.</p>
+    </div>
+    <button class="btn btn-brand rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+        <i class="fa-solid fa-plus me-2"></i> Add Category
     </button>
 </div>
 
-<?php if(session('success')): ?>
-    <div class="alert alert-success border-0 shadow-sm rounded-4"><?= session('success') ?></div>
+<?php if (session('success')): ?>
+    <div class="alert alert-success border-0 shadow-sm rounded-4"><?= esc(session('success')) ?></div>
+<?php endif; ?>
+<?php if (session('error')): ?>
+    <div class="alert alert-danger border-0 shadow-sm rounded-4"><?= esc(session('error')) ?></div>
 <?php endif; ?>
 
+<div class="table-card">
 <div class="table-responsive">
     <table class="table table-sleek">
         <thead>
@@ -27,24 +34,25 @@
                 <td class="fw-bold text-dark"><?= esc($cat['name']) ?></td>
                 <td>
                     <div class="d-flex gap-2">
-                        <button class="btn btn-sm btn-light rounded-circle edit-btn shadow-sm" 
-                                style="width: 35px; height: 35px;"
+                        <button class="action-icon-btn edit-btn"
+                                title="Edit category"
                                 data-id="<?= $cat['id'] ?>" 
                                 data-name="<?= esc($cat['name']) ?>">
-                            <i class="fa-solid fa-pen-to-square text-warning"></i>
+                            <i class="fa-solid fa-pen"></i>
                         </button>
-                        <a href="<?= site_url('admin/categories/delete/'.$cat['id']) ?>" 
-                           class="btn btn-sm btn-light rounded-circle shadow-sm d-flex align-items-center justify-content-center" 
-                           style="width: 35px; height: 35px;"
-                           onclick="return confirm('Delete this category?')">
-                            <i class="fa-solid fa-trash text-danger"></i>
-                        </a>
+                        <form method="post" action="<?= site_url('admin/categories/delete/' . $cat['id']) ?>" class="d-inline m-0" onsubmit="return confirm('Delete this category?')">
+                            <?= csrf_field() ?>
+                            <button type="submit" class="action-icon-btn danger" title="Delete category">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </form>
                     </div>
                 </td>
             </tr>
             <?php endforeach; ?>
         </tbody>
     </table>
+</div>
 </div>
 
 <!-- Add Modal -->
