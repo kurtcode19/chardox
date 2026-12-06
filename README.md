@@ -25,6 +25,21 @@
 
 ---
 
+## Project Highlights
+
+| | |
+| :--- | :--- |
+| **Role** | Full-Stack Developer |
+| **Category** | Web Application · POS & Kitchen Operations Suite |
+| **Core Stack** | PHP 8.2+, CodeIgniter 4, MySQL, Bootstrap 5, JavaScript, Chart.js |
+| **Engineering Focus** | Atomic server-validated checkout & RBAC state transitions under rush-hour load |
+
+- **Unified Counter-to-Kitchen Flow**: Connects a 3-column customer self-order kiosk, fast counter POS register, and color-coded Kitchen Display queue (`pending` → `preparing` → `ready` → `completed`).
+- **Transactional Integrity**: Server-side price, stock, and quantity validation inside database transactions (`ORD-YYYYMMDD-XXXXXX`) with CSRF protection.
+- **Store Command & Reporting**: Real-time shift KPIs, instant live kiosk menu availability toggles, RBAC staff management, and date-filtered CSV/PDF sales exports.
+
+---
+
 ## Interface Showcase
 
 ### Customer Self-Order Kiosk & Store Command Dashboard
